@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EC304 Automatic Control System — Course Plan (Part 1)</title>
+<style>
+  :root{
+    --ink:#14252c;
+    --ink-soft:#41535b;
+    --paper:#ffffff;
+    --panel:#f4f7f8;
+    --panel-2:#e9eff1;
+    --primary:#0f3d4a;
+    --primary-2:#0a2c36;
+    --accent:#c58a2b;
+    --accent-2:#a56f1c;
+    --accent-soft:#f6ecd6;
+    --slate:#3a4c55;
+    --rule:#d4dee1;
+    --rule-strong:#aebdc2;
+    --k1:#5b7a8c;--k2:#3f8a6e;--k3:#c58a2b;--k4:#c25a2b;--k5:#8a3d5b;--k6:#0f3d4a;
+    --serif:Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--panel-2);color:var(--ink);
+    font-family:var(--sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 80px;}
+
+  nav.toc{position:sticky;top:0;z-index:20;
+    background:linear-gradient(180deg,var(--primary),var(--primary-2));
+    border-bottom:3px solid var(--accent);}
+  nav.toc .inner{max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;
+    align-items:center;gap:2px;padding:9px 20px;}
+  nav.toc a{color:#dce7ea;text-decoration:none;font-size:12.5px;letter-spacing:.02em;
+    padding:6px 11px;border-radius:5px;white-space:nowrap;transition:background .15s;}
+  nav.toc a:hover{background:rgba(197,138,43,.9);color:#fff;}
+  nav.toc .brandlink{font-family:var(--serif);font-weight:700;color:#fff;
+    margin-right:auto;font-size:14px;letter-spacing:.02em;}
+  nav.toc .brandlink:hover{background:transparent;color:var(--accent);}
+  .noprint-btn{margin-left:10px;background:var(--accent);color:#20140a;border:none;
+    padding:7px 16px;border-radius:5px;font-size:12.5px;font-weight:600;cursor:pointer;
+    font-family:var(--sans);transition:background .15s;}
+  .noprint-btn:hover{background:#dca23f;}
+
+  header.mast{position:relative;background:var(--paper);margin-top:26px;
+    border:1px solid var(--rule);border-radius:3px;overflow:hidden;
+    box-shadow:0 6px 22px -14px rgba(15,61,74,.5);}
+  header.mast:before{content:"";position:absolute;inset:0 0 auto 0;height:7px;
+    background:linear-gradient(90deg,var(--primary) 0%,var(--primary) 55%,var(--accent) 55%,var(--accent) 100%);}
+  .mast .pad{padding:38px 42px 30px;}
+  .mast .uni{font-family:var(--serif);font-size:27px;font-weight:700;color:var(--primary);
+    letter-spacing:.01em;line-height:1.14;margin:0;}
+  .mast .dept{font-family:var(--serif);font-size:15.5px;color:var(--ink);margin:5px 0 0;letter-spacing:.03em;}
+  .mast .rule{height:1px;background:var(--rule-strong);margin:20px 0;}
+  .mast .doctype{display:inline-block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--accent-2);font-weight:700;margin:0 0 8px;
+    border:1px solid var(--accent);border-radius:20px;padding:4px 14px;background:var(--accent-soft);}
+  .mast .course{font-family:var(--serif);font-size:24px;font-weight:700;margin:8px 0 0;color:var(--ink);}
+  .mast .meta{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;font-size:13px;color:var(--ink-soft);}
+  .mast .meta b{color:var(--primary);font-weight:600;}
+  .mast .partband{margin-top:22px;background:var(--panel);border:1px solid var(--rule);
+    border-left:4px solid var(--accent);padding:13px 17px;font-size:13px;color:var(--ink-soft);border-radius:2px;}
+  .mast .partband b{color:var(--primary);}
+
+  section.deliverable{background:var(--paper);border:1px solid var(--rule);
+    border-top:none;padding:32px 42px 36px;}
+  section.deliverable:last-of-type{border-bottom:1px solid var(--rule);}
+  .sec-head{display:flex;align-items:center;gap:18px;border-bottom:2px solid var(--primary);
+    padding-bottom:12px;margin:0 0 24px;}
+  .sec-num{font-family:var(--serif);font-size:30px;font-weight:700;color:#fff;line-height:1;
+    min-width:54px;height:54px;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(150deg,var(--primary),var(--primary-2));border-radius:8px;
+    box-shadow:inset 0 0 0 2px rgba(197,138,43,.55);}
+  .sec-title{font-family:var(--serif);font-size:21px;font-weight:700;margin:0;color:var(--primary);}
+  .sec-sub{font-size:12.5px;color:var(--slate);margin:3px 0 0;letter-spacing:.02em;}
+  h3.block{font-family:var(--serif);font-size:15.5px;color:var(--primary);margin:28px 0 10px;
+    border-left:3px solid var(--accent);padding-left:11px;}
+  p.lead{color:var(--ink-soft);margin:0 0 16px;}
+
+  table{width:100%;border-collapse:collapse;margin:6px 0 8px;font-size:13px;}
+  th,td{border:1px solid var(--rule);padding:7px 9px;text-align:left;vertical-align:top;}
+  thead th{background:linear-gradient(180deg,var(--primary),var(--primary-2));color:#fff;
+    font-weight:600;font-size:12px;letter-spacing:.02em;border-color:var(--primary-2);}
+  tbody tr:nth-child(even){background:var(--panel);}
+  td.c,th.c{text-align:center;}
+  .keytbl th:first-child{background:var(--panel-2);color:var(--primary);width:214px;font-weight:600;}
+  .keytbl td{background:var(--paper);}
+
+  .copo th,.copo td{text-align:center;padding:6px 5px;font-size:12px;}
+  .copo td.co{font-weight:700;background:var(--panel-2);color:var(--primary);text-align:left;}
+  .copo .v3{background:#eed9ac;font-weight:700;color:#5c430f;}
+  .copo .v2{background:#cfe1e4;}
+  .copo .v1{background:#eef4f5;}
+  .copo tr.avg td{background:var(--primary);color:#fff;font-weight:600;border-color:var(--primary-2);}
+  .copo tr.avg td.co{background:var(--primary-2);color:var(--accent);}
+
+  .btag{display:inline-block;color:#fff;font-size:10.5px;font-weight:700;
+    padding:2px 8px;border-radius:4px;letter-spacing:.03em;white-space:nowrap;margin:1px 0;}
+  .b-k1{background:var(--k1);}.b-k2{background:var(--k2);}.b-k3{background:var(--k3);}
+  .b-k4{background:var(--k4);}.b-k5{background:var(--k5);}.b-k6{background:var(--k6);}
+
+  .placeholder{background:var(--accent-soft);border:1px dashed var(--accent);color:var(--accent-2);
+    padding:1px 7px;border-radius:3px;font-size:12px;font-style:italic;}
+  .note{background:var(--panel);border:1px solid var(--rule);border-left:3px solid var(--accent);
+    padding:12px 16px;font-size:12.5px;color:var(--ink-soft);margin:16px 0;border-radius:2px;}
+  .note b{color:var(--primary);}
+
+  ul.tight{margin:6px 0 6px 0;padding-left:20px;}
+  ul.tight li{margin:4px 0;}
+
+  footer.docfoot{margin-top:26px;padding:20px 42px;
+    background:linear-gradient(180deg,var(--primary),var(--primary-2));color:#cfdde0;
+    border-radius:3px;font-size:11.5px;text-align:center;letter-spacing:.02em;}
+  footer.docfoot b{color:var(--accent);}
+
+  a.anchor{position:relative;top:-64px;display:block;visibility:hidden;}
+
+  @media print{
+    body{background:#fff;font-size:11px;}
+    .wrap{max-width:none;padding:0;}
+    nav.toc,.noprint-btn{display:none !important;}
+    header.mast,section.deliverable,footer.docfoot{border:none;box-shadow:none;
+      padding:14px 0;margin:0;border-radius:0;}
+    header.mast{padding-top:10px;}
+    header.mast:before{position:static;display:block;}
+    .mast .pad{padding:8px 0;}
+    section.deliverable{border-top:1px solid var(--rule)!important;break-before:page;}
+    #s1{break-before:auto;}
+    footer.docfoot{background:none;color:var(--slate);border-top:2px solid var(--primary);}
+    footer.docfoot b{color:var(--primary);}
+    thead{display:table-header-group;}
+    tr,img{page-break-inside:avoid;}
+    .sec-num{box-shadow:inset 0 0 0 2px var(--accent);}
+    a{color:inherit;text-decoration:none;}
+  }
+  @media(max-width:640px){
+    .mast .pad,section.deliverable{padding-left:18px;padding-right:18px;}
+    .sec-num{font-size:24px;min-width:42px;height:42px;}
+    .wrap{padding:0 8px 50px;}
+    table{font-size:11.5px;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="toc">
+  <div class="inner">
+    <a class="brandlink" href="#top">EC304 · Course Plan</a>
+    <a href="#s1">1 · Info Sheet</a>
+    <a href="#s2">2 · Outcomes</a>
+    <a href="#s3">3 · CO–PO</a>
+    <a href="#s4">4 · Work Plan</a>
+    <a href="#s5">5 · Calendar</a>
+    <button class="noprint-btn" onclick="window.print()">Print / Save PDF</button>
+  </div>
+</nav>
+
+<div class="wrap">
+  <a class="anchor" id="top"></a>
+
+  <header class="mast">
+    <div class="pad">
+      <p class="uni">Integral University, Lucknow</p>
+      <p class="dept">Department of Electronics &amp; Communication Engineering</p>
+      <div class="rule"></div>
+      <span class="doctype">Outcome-Based Course File — Part 1: Course Planning</span>
+      <p class="course">EC304 &nbsp;·&nbsp; Automatic Control System</p>
+      <div class="meta">
+        <span><b>Programme:</b> B.Tech (ECE)</span>
+        <span><b>Year / Semester:</b> III / V</span>
+        <span><b>L–T–P–C:</b> 3–0–2–4</span>
+        <span><b>Category:</b> Programme Core (PCC)</span>
+        <span><b>Session:</b> 2025–26 (Odd)</span>
+      </div>
+      <div class="partband">
+        <b>Contents of this file —</b> (1) Course Information Sheet · (2) Course Outcomes with
+        Bloom's Taxonomy · (3) CO–PO / PSO Mapping · (4) Semester Work Plan ·
+        (5) Course Calendar (Lecture &amp; Lab Session Plan).
+      </div>
+    </div>
+  </header>
+
+  <a class="anchor" id="s1"></a>
+  <section class="deliverable">
+    <div class="sec-head">
+      <div class="sec-num">1</div>
+      <div>
+        <h2 class="sec-title">Course Information Sheet</h2>
+        <p class="sec-sub">Basic data, objectives, prescribed books and assessment scheme</p>
+      </div>
+    </div>
+
+    <table class="keytbl">
+      <tbody>
+        <tr><th>Institution</th><td>Integral University, Lucknow</td></tr>
+        <tr><th>Department</th><td>Electronics &amp; Communication Engineering</td></tr>
+        <tr><th>Programme</th><td>B.Tech — Electronics &amp; Communication Engineering</td></tr>
+        <tr><th>Course Code &amp; Title</th><td>EC304 — Automatic Control System</td></tr>
+        <tr><th>Year / Semester</th><td>III Year / V Semester</td></tr>
+        <tr><th>Session (w.e.f.)</th><td>2025–26 (Odd Semester)</td></tr>
+        <tr><th>Course Category</th><td>Programme Core Course (PCC)</td></tr>
+        <tr><th>Credit Structure (L–T–P–C)</th><td>3 – 0 – 2 – 4</td></tr>
+        <tr><th>Contact Hours</th><td>Theory 40 hrs (3/week) &nbsp;+&nbsp; Practical 20 hrs (2/week) &nbsp;=&nbsp; ~5 hrs/week</td></tr>
+        <tr><th>Prerequisites</th><td>Engineering Mathematics (Laplace transform, differential &amp; difference equations, matrices) · Network / Circuit Theory · Signals &amp; Systems</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="block">Course Objectives</h3>
+    <ul class="tight">
+      <li>To understand the concepts of control systems and to interpret physical, mechanical and electrical systems, constructing the equivalent electrical model of a mechanical system, and representing a system by transfer function, block-diagram reduction and signal-flow graph.</li>
+      <li>To analyse a system in the <b>time domain</b> and predict the transient performance for standard inputs, and to understand the basic types of controllers (P, I, D, PID).</li>
+      <li>To analyse a system in the <b>frequency domain</b> using Polar, Nyquist and Bode plots, and to study stability using pole–zero location and the Routh–Hurwitz criterion.</li>
+      <li>To understand compensation and to <b>design</b> a suitable compensator (lag / lead / lag-lead) using Bode-plot and Root-Locus methods.</li>
+      <li>To understand <b>state-variable</b> analysis for predicting system behaviour, and the basics of digital control systems.</li>
+    </ul>
+
+    <h3 class="block">Syllabus at a Glance</h3>
+    <table>
+      <thead><tr><th class="c" style="width:52px">Unit</th><th>Title</th><th style="width:110px">Contact Hrs</th><th class="c" style="width:90px">Mapped CO</th></tr></thead>
+      <tbody>
+        <tr><td class="c">I</td><td>Introduction to Control Systems — classification, transfer function of electrical &amp; mechanical systems, feedback &amp; its effect, analogous systems, block diagram, signal-flow graph, Mason's gain formula</td><td class="c">08</td><td class="c">CO1</td></tr>
+        <tr><td class="c">II</td><td>Time-Domain Analysis — type &amp; order, standard test signals, response of 1st/2nd-order systems, static &amp; dynamic error coefficients, P/PD/PI/PID &amp; electronic controllers</td><td class="c">08</td><td class="c">CO2</td></tr>
+        <tr><td class="c">III</td><td>Stability &amp; Frequency-Domain Analysis — stability concepts, Routh–Hurwitz, Root Locus, frequency response &amp; specifications, Polar plot, Bode plot, Nyquist criterion, M &amp; N circles</td><td class="c">08</td><td class="c">CO3</td></tr>
+        <tr><td class="c">IV</td><td>Design through Compensation — lag, lead, lag-lead compensators; design of closed-loop systems using Root Locus and Bode plot</td><td class="c">08</td><td class="c">CO4</td></tr>
+        <tr><td class="c">V</td><td>State-Variable Analysis — state-space representation, state models, state transition matrix, controllability &amp; observability; introduction to digital control, discrete-time systems, difference equations, role of z-transform</td><td class="c">08</td><td class="c">CO5</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="block">Text Books</h3>
+    <ul class="tight">
+      <li>B. C. Kuo, <i>Automatic Control Systems</i>, PHI.</li>
+      <li>Katsuhiko Ogata, <i>Modern Control Engineering</i>, PHI.</li>
+      <li>I. J. Nagrath &amp; M. Gopal, <i>Control System Engineering</i>, New Age International.</li>
+      <li>Norman S. Nise, <i>Control Systems Engineering</i>, John Wiley &amp; Sons.</li>
+    </ul>
+
+    <h3 class="block">Reference Books</h3>
+    <ul class="tight">
+      <li>S. K. Bhattacharya, <i>Control System Engineering</i>, Pearson Education.</li>
+      <li>S. Hasan Saeed, <i>Automatic Control Systems</i>, Kataria &amp; Sons, New Delhi.</li>
+      <li>N. S. Beniwal &amp; Ruby Beniwal, <i>Automatic Control Systems with MATLAB Programming</i>, Laxmi Publications.</li>
+    </ul>
+
+    <h3 class="block">Assessment Scheme</h3>
+    <table>
+      <thead><tr><th>Component</th><th>Distribution</th><th class="c" style="width:110px">Weightage</th></tr></thead>
+      <tbody>
+        <tr><td>Continuous Internal Evaluation (Theory)</td><td>Sessional / Class Tests, assignments, quizzes, attendance</td><td class="c"><b>30</b></td></tr>
+        <tr><td>End-Semester Examination (Theory)</td><td>University theory paper</td><td class="c"><b>70</b></td></tr>
+        <tr><td>Practical — Internal</td><td>Continuous lab evaluation, record, viva</td><td class="c">As per ordinance</td></tr>
+        <tr><td>Practical — External</td><td>End-semester lab examination</td><td class="c">As per ordinance</td></tr>
+      </tbody>
+    </table>
+    <div class="note"><b>Note:</b> The theory Internal 30 / External 70 split is shown as the standard NEP scheme.
+      The exact marks, practical split, and passing criteria are to be applied
+      <b>as per the prevailing University Ordinance / Academic Regulations for 2025–26</b>.</div>
+  </section>
+
+  <a class="anchor" id="s2"></a>
+  <section class="deliverable">
+    <div class="sec-head">
+      <div class="sec-num">2</div>
+      <div>
+        <h2 class="sec-title">Course Outcomes &amp; Bloom's Taxonomy</h2>
+        <p class="sec-sub">Measurable outcomes tagged to cognitive levels (K1–K6)</p>
+      </div>
+    </div>
+    <p class="lead">On successful completion of the course, the student will be able to:</p>
+
+    <table>
+      <thead>
+        <tr><th style="width:52px">CO</th><th>Course Outcome Statement</th><th style="width:150px">Bloom's Level</th><th style="width:150px">Action Verbs</th><th class="c" style="width:60px">Unit</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="c"><b>CO1</b></td>
+          <td>Model electrical and mechanical systems, and <b>apply</b> block-diagram reduction and Mason's gain formula to obtain the transfer function; formulate and solve the equivalent electrical model of a mechanical system using the Laplace transform.</td>
+          <td><span class="btag b-k3">K3 · Apply</span></td>
+          <td>model, apply, formulate, solve</td>
+          <td class="c">I</td>
+        </tr>
+        <tr>
+          <td class="c"><b>CO2</b></td>
+          <td>Analyse and evaluate the time-domain response of first- and second-order systems to standard inputs, predict transient performance, evaluate steady-state error, and interpret P/PI/PID controller action.</td>
+          <td><span class="btag b-k4">K4 · Analyse</span> <span class="btag b-k5">K5 · Evaluate</span></td>
+          <td>analyse, evaluate, predict</td>
+          <td class="c">II</td>
+        </tr>
+        <tr>
+          <td class="c"><b>CO3</b></td>
+          <td>Analyse system stability in the frequency domain and examine the nature of stability using Routh–Hurwitz, Root Locus, Polar, Bode and Nyquist methods.</td>
+          <td><span class="btag b-k4">K4 · Analyse</span></td>
+          <td>analyse, examine, interpret</td>
+          <td class="c">III</td>
+        </tr>
+        <tr>
+          <td class="c"><b>CO4</b></td>
+          <td>Identify and select a suitable compensator for an unstable system and <b>design</b> lag, lead and lag-lead compensators using Root-Locus and Bode-plot techniques to achieve stability.</td>
+          <td><span class="btag b-k6">K6 · Create</span></td>
+          <td>select, design, develop</td>
+          <td class="c">IV</td>
+        </tr>
+        <tr>
+          <td class="c"><b>CO5</b></td>
+          <td>Develop state-space models of linear systems, convert between transfer-function and state-space forms, solve for the time response, and explain controllability, observability and the basics of digital / discrete-time control.</td>
+          <td><span class="btag b-k3">K3 · Apply</span> <span class="btag b-k4">K4 · Analyse</span></td>
+          <td>develop, convert, solve</td>
+          <td class="c">V</td>
+        </tr>
+        <tr>
+          <td class="c"><b>CO6</b></td>
+          <td><i>(Laboratory)</i> Conduct experimental procedures to model linear systems and to analyse and evaluate time-domain performance and steady-state error for standard inputs.</td>
+          <td><span class="btag b-k3">K3 · Apply</span> <span class="btag b-k5">K5 · Evaluate</span></td>
+          <td>conduct, analyse, evaluate</td>
+          <td class="c">Lab</td>
+        </tr>
+        <tr>
+          <td class="c"><b>CO7</b></td>
+          <td><i>(Laboratory)</i> Analyse frequency-domain stability and design suitable compensators using MATLAB, and implement logic-control sequences using PLC ladder logic.</td>
+          <td><span class="btag b-k4">K4 · Analyse</span> <span class="btag b-k6">K6 · Create</span></td>
+          <td>analyse, design, implement</td>
+          <td class="c">Lab</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 class="block">Bloom's Taxonomy — Action-Verb Legend</h3>
+    <table>
+      <thead><tr><th style="width:150px">Level</th><th>Typical Action Verbs</th><th class="c" style="width:130px">Used in this course</th></tr></thead>
+      <tbody>
+        <tr><td><span class="btag b-k1">K1 · Remember</span></td><td>define, list, state, recall, identify</td><td class="c">—</td></tr>
+        <tr><td><span class="btag b-k2">K2 · Understand</span></td><td>explain, interpret, describe, classify</td><td class="c">supporting</td></tr>
+        <tr><td><span class="btag b-k3">K3 · Apply</span></td><td>apply, solve, compute, formulate, demonstrate</td><td class="c">CO1, CO5, CO6</td></tr>
+        <tr><td><span class="btag b-k4">K4 · Analyse</span></td><td>analyse, examine, compare, differentiate</td><td class="c">CO2, CO3, CO5, CO7</td></tr>
+        <tr><td><span class="btag b-k5">K5 · Evaluate</span></td><td>evaluate, assess, predict, justify</td><td class="c">CO2, CO6</td></tr>
+        <tr><td><span class="btag b-k6">K6 · Create</span></td><td>design, develop, construct, implement</td><td class="c">CO4, CO7</td></tr>
+      </tbody>
+    </table>
+    <div class="note"><b>Cognitive reach:</b> the course spans <b>K3 → K6</b>, moving from applying models
+      (CO1, CO5), through analysis and evaluation of system behaviour (CO2, CO3, CO6),
+      to designing/creating compensators and control logic (CO4, CO7) — an appropriate
+      progression for a third-year core engineering course.</div>
+  </section>
+
+  <a class="anchor" id="s3"></a>
+  <section class="deliverable">
+    <div class="sec-head">
+      <div class="sec-num">3</div>
+      <div>
+        <h2 class="sec-title">CO – PO / PSO Mapping</h2>
+        <p class="sec-sub">Correlation matrix — 1 Low · 2 Moderate · 3 Substantial</p>
+      </div>
+    </div>
+
+    <table class="copo">
+      <thead>
+        <tr>
+          <th>CO ↓ / PO →</th>
+          <th>PO1</th><th>PO2</th><th>PO3</th><th>PO4</th><th>PO5</th><th>PO6</th>
+          <th>PO7</th><th>PO8</th><th>PO9</th><th>PO10</th><th>PO11</th>
+          <th>PSO1</th><th>PSO2</th><th>PSO3</th><th>PSO4</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="co">CO1</td><td class="v3">3</td><td class="v3">3</td><td class="v2">2</td><td class="v1">1</td><td class="v1">1</td><td class="v1">1</td><td class="v1">1</td><td class="v1">1</td><td>–</td><td>–</td><td class="v1">1</td><td class="v1">1</td><td class="v2">2</td><td class="v2">2</td><td>–</td></tr>
+        <tr><td class="co">CO2</td><td class="v3">3</td><td class="v3">3</td><td class="v3">3</td><td class="v2">2</td><td class="v1">1</td><td class="v1">1</td><td>–</td><td class="v1">1</td><td>–</td><td>–</td><td class="v1">1</td><td class="v3">3</td><td class="v3">3</td><td class="v2">2</td><td class="v1">1</td></tr>
+        <tr><td class="co">CO3</td><td class="v3">3</td><td class="v3">3</td><td class="v3">3</td><td class="v2">2</td><td class="v1">1</td><td class="v1">1</td><td>–</td><td class="v1">1</td><td>–</td><td>–</td><td>–</td><td class="v2">2</td><td class="v3">3</td><td class="v2">2</td><td class="v1">1</td></tr>
+        <tr><td class="co">CO4</td><td class="v3">3</td><td class="v3">3</td><td class="v3">3</td><td class="v2">2</td><td class="v1">1</td><td>–</td><td>–</td><td class="v2">2</td><td>–</td><td>–</td><td>–</td><td class="v3">3</td><td class="v3">3</td><td class="v2">2</td><td class="v1">1</td></tr>
+        <tr><td class="co">CO5</td><td class="v3">3</td><td class="v3">3</td><td class="v2">2</td><td class="v2">2</td><td>–</td><td>–</td><td>–</td><td class="v1">1</td><td>–</td><td>–</td><td>–</td><td class="v2">2</td><td class="v3">3</td><td class="v2">2</td><td>–</td></tr>
+        <tr><td class="co">CO6</td><td class="v3">3</td><td class="v3">3</td><td class="v2">2</td><td class="v1">1</td><td class="v1">1</td><td class="v1">1</td><td class="v1">1</td><td class="v1">1</td><td>–</td><td>–</td><td class="v1">1</td><td class="v2">2</td><td class="v3">3</td><td class="v1">1</td><td class="v1">1</td></tr>
+        <tr><td class="co">CO7</td><td class="v3">3</td><td class="v3">3</td><td class="v3">3</td><td class="v2">2</td><td class="v1">1</td><td class="v1">1</td><td>–</td><td class="v1">1</td><td>–</td><td>–</td><td class="v1">1</td><td class="v2">2</td><td class="v3">3</td><td class="v1">1</td><td class="v1">1</td></tr>
+        <tr class="avg">
+          <td class="co">Avg</td>
+          <td>3.00</td><td>3.00</td><td>2.57</td><td>1.71</td><td>1.00</td><td>1.00</td><td>1.00</td><td>1.14</td><td>–</td><td>–</td><td>1.00</td><td>2.14</td><td>2.86</td><td>1.71</td><td>1.00</td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="font-size:12px;color:var(--slate);margin:4px 0 0;"><i>Column average = mean of entered correlation values (blank cells excluded).</i></p>
+
+    <h3 class="block">Programme Outcomes (PO) — Legend</h3>
+    <table>
+      <tbody style="font-size:12.5px">
+        <tr><td style="width:70px"><b>PO1</b></td><td>Engineering knowledge</td><td style="width:70px"><b>PO7</b></td><td>Environment &amp; sustainability</td></tr>
+        <tr><td><b>PO2</b></td><td>Problem analysis</td><td><b>PO8</b></td><td>Ethics</td></tr>
+        <tr><td><b>PO3</b></td><td>Design / development of solutions</td><td><b>PO9</b></td><td>Individual &amp; team work</td></tr>
+        <tr><td><b>PO4</b></td><td>Conduct investigations of complex problems</td><td><b>PO10</b></td><td>Communication</td></tr>
+        <tr><td><b>PO5</b></td><td>Modern tool usage</td><td><b>PO11</b></td><td>Project management &amp; finance</td></tr>
+        <tr><td><b>PO6</b></td><td>The engineer &amp; society</td><td><b>PSO1–4</b></td><td>Programme-Specific Outcomes (ECE) — as defined by the Department</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="block">Justification of Key Mappings</h3>
+    <ul class="tight" style="font-size:13px">
+      <li><b>PO1, PO2 (all COs = 3):</b> every outcome rests on core mathematics and physics of control and on decomposing/analysing system behaviour — strong engineering-knowledge and problem-analysis correlation throughout.</li>
+      <li><b>PO3 (CO2–CO4, CO7 = 3):</b> compensator design and time/frequency analysis directly build the ability to design and develop solutions.</li>
+      <li><b>PO5 (Modern tool usage):</b> reinforced mainly through the MATLAB / PLC laboratory outcomes (CO6, CO7).</li>
+      <li><b>PSO2 (2–3 across COs):</b> reflects the ECE-specific competency in analysing and designing electronic control systems.</li>
+    </ul>
+    <div class="note">This matrix reproduces the mapping approved in the University syllabus. PO9 and PO10
+      are left un-mapped at course level as they are primarily addressed through project /
+      seminar / communication components of the programme.</div>
+  </section>
+
+  <a class="anchor" id="s4"></a>
+  <section class="deliverable">
+    <div class="sec-head">
+      <div class="sec-num">4</div>
+      <div>
+        <h2 class="sec-title">Semester Work Plan</h2>
+        <p class="sec-sub">Week-wise macro plan — 15 teaching weeks, Odd Semester 2025–26</p>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:46px">Week</th><th style="width:150px">Week commencing*</th>
+          <th>Theory coverage (3 hrs)</th><th style="width:70px">Lect.</th>
+          <th>Lab (2 hrs)</th><th style="width:150px">Assessment / activity</th><th style="width:64px">CO</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="c">1</td><td>28 Jul 2025</td><td>Unit I — control systems, classification, feedback &amp; its effect</td><td class="c">L1–L3</td><td>Lab orientation / safety</td><td>Course intro, pre-test</td><td class="c">CO1</td></tr>
+        <tr><td class="c">2</td><td>04 Aug 2025</td><td>Unit I — TF of electrical &amp; mechanical systems, analogous systems</td><td class="c">L4–L6</td><td>Exp 1 — DC motor speed (open/closed loop)</td><td>—</td><td class="c">CO1, CO6</td></tr>
+        <tr><td class="c">3</td><td>11 Aug 2025</td><td>Unit I — block diagram, SFG, Mason's gain formula → <b>Unit II</b> begins</td><td class="c">L7–L9</td><td>Exp 2 — P/PI/PID oven controller</td><td>Quiz 1 (Unit I)</td><td class="c">CO1, CO2</td></tr>
+        <tr><td class="c">4</td><td>18 Aug 2025</td><td>Unit II — type &amp; order, test signals, 1st/2nd-order response</td><td class="c">L10–L12</td><td>Exp 3 — transient response of RLC</td><td>—</td><td class="c">CO2, CO6</td></tr>
+        <tr><td class="c">5</td><td>25 Aug 2025</td><td>Unit II — error coefficients, steady-state error, P/PD/PI/PID controllers</td><td class="c">L13–L15</td><td>Exp 4 — phase-lag network</td><td>Assignment 1</td><td class="c">CO2</td></tr>
+        <tr><td class="c">6</td><td>01 Sep 2025</td><td>Unit II ends → <b>Unit III</b> — stability concepts, Routh–Hurwitz</td><td class="c">L16–L18</td><td>Exp 5 — DC motor (armature) in MATLAB</td><td><b>Sessional Test I</b> (U-I, II)</td><td class="c">CO2, CO3</td></tr>
+        <tr><td class="c">7</td><td>08 Sep 2025</td><td>Unit III — Root Locus: theory, properties, construction</td><td class="c">L19–L21</td><td>Exp 6 — impulse/step/ramp in MATLAB</td><td>—</td><td class="c">CO3, CO7</td></tr>
+        <tr><td class="c">8</td><td>15 Sep 2025</td><td>Unit III — frequency response, Polar &amp; Bode plots</td><td class="c">L22–L24</td><td>Exp 7 — stability via Bode/RL/Nyquist</td><td>Quiz 2 (Unit III)</td><td class="c">CO3, CO7</td></tr>
+        <tr><td class="c">9</td><td>22 Sep 2025</td><td>Unit III — Nyquist criterion, M &amp; N circles → <b>Unit IV</b> begins</td><td class="c">L25–L27</td><td>Exp 8 — PLC ladder (conveyor)</td><td>Assignment 2</td><td class="c">CO3, CO4, CO7</td></tr>
+        <tr><td class="c">10</td><td>29 Sep 2025</td><td>Unit IV — lag &amp; lead compensator design</td><td class="c">L28–L30</td><td>Exp 9 — PLC ladder (pump/tank)</td><td>—</td><td class="c">CO4, CO7</td></tr>
+        <tr><td class="c">11</td><td>06 Oct 2025</td><td>Unit IV — lag-lead; design by Root Locus &amp; Bode → <b>Unit V</b> begins</td><td class="c">L31–L33</td><td>Exp 10 — PLC ladder (liquid transfer)</td><td><b>Sessional Test II</b> (U-III, IV)</td><td class="c">CO4, CO5, CO7</td></tr>
+        <tr><td class="c">12</td><td>13 Oct 2025</td><td>Unit V — state-space representation, state models, STM</td><td class="c">L34–L36</td><td>Lab record completion</td><td>Quiz 3 (Unit V)</td><td class="c">CO5</td></tr>
+        <tr><td class="c">13</td><td>20 Oct 2025</td><td>Unit V — controllability, observability; intro to digital control, z-transform</td><td class="c">L37–L39</td><td>Internal lab exam / viva</td><td>Assignment 3</td><td class="c">CO5, CO6, CO7</td></tr>
+        <tr><td class="c">14</td><td>27 Oct 2025</td><td>Unit V ends; consolidation of digital / discrete-time systems</td><td class="c">L40</td><td>Lab external prep</td><td><b>Sessional Test III</b> (U-IV, V)</td><td class="c">CO5</td></tr>
+        <tr><td class="c">15</td><td>03 Nov 2025</td><td>Revision, previous-year papers, doubt clearing, model exam</td><td class="c">Rev.</td><td>—</td><td>Model / pre-university exam</td><td class="c">CO1–CO7</td></tr>
+      </tbody>
+    </table>
+    <div class="note">*<b>Week-commencing dates are indicative</b> for the Odd Semester 2025–26 and must be
+      aligned with the official <b>University Academic Calendar</b> (including any mid-semester
+      break / festival holidays such as around Diwali). Teaching-learning methods used across
+      weeks: chalk-and-board derivations, PPT, MATLAB / Simulink demonstrations, tutorial
+      problem-solving, and hands-on laboratory work.</div>
+  </section>
+
+  <a class="anchor" id="s5"></a>
+  <section class="deliverable">
+    <div class="sec-head">
+      <div class="sec-num">5</div>
+      <div>
+        <h2 class="sec-title">Course Calendar — Session Plan</h2>
+        <p class="sec-sub">Lecture-wise (L1–L40) and laboratory (P1–P10) plan with resources</p>
+      </div>
+    </div>
+
+    <h3 class="block">Lecture Plan (Theory — 40 hrs)</h3>
+    <table>
+      <thead><tr><th style="width:52px">Lect.</th><th style="width:46px">Wk</th><th style="width:44px">Unit</th><th>Topic</th><th style="width:60px">CO</th><th style="width:120px">Book (ref.)</th></tr></thead>
+      <tbody>
+        <tr><td class="c">L1</td><td class="c">1</td><td class="c">I</td><td>Basic idea of control systems; open- vs closed-loop; classification</td><td class="c">CO1</td><td>Kuo / Nagrath</td></tr>
+        <tr><td class="c">L2</td><td class="c">1</td><td class="c">I</td><td>Feedback and its effect on system parameters</td><td class="c">CO1</td><td>Ogata</td></tr>
+        <tr><td class="c">L3</td><td class="c">1</td><td class="c">I</td><td>Mathematical models of physical systems</td><td class="c">CO1</td><td>Nagrath</td></tr>
+        <tr><td class="c">L4</td><td class="c">2</td><td class="c">I</td><td>Transfer function of electrical systems</td><td class="c">CO1</td><td>Kuo</td></tr>
+        <tr><td class="c">L5</td><td class="c">2</td><td class="c">I</td><td>Transfer function of mechanical (translational/rotational) systems</td><td class="c">CO1</td><td>Ogata</td></tr>
+        <tr><td class="c">L6</td><td class="c">2</td><td class="c">I</td><td>Analogous systems (force–voltage, force–current)</td><td class="c">CO1</td><td>Nagrath</td></tr>
+        <tr><td class="c">L7</td><td class="c">3</td><td class="c">I</td><td>Block-diagram representation &amp; reduction techniques</td><td class="c">CO1</td><td>Nise</td></tr>
+        <tr><td class="c">L8</td><td class="c">3</td><td class="c">I</td><td>Signal-flow graph &amp; Mason's gain formula</td><td class="c">CO1</td><td>Kuo</td></tr>
+        <tr><td class="c">L9</td><td class="c">3</td><td class="c">II</td><td>Type and order of a system; standard test signals</td><td class="c">CO2</td><td>Nagrath</td></tr>
+        <tr><td class="c">L10</td><td class="c">4</td><td class="c">II</td><td>Time response of first-order systems</td><td class="c">CO2</td><td>Ogata</td></tr>
+        <tr><td class="c">L11</td><td class="c">4</td><td class="c">II</td><td>Time response of second-order systems; transient specifications</td><td class="c">CO2</td><td>Ogata</td></tr>
+        <tr><td class="c">L12</td><td class="c">4</td><td class="c">II</td><td>Static &amp; dynamic error coefficients</td><td class="c">CO2</td><td>Nagrath</td></tr>
+        <tr><td class="c">L13</td><td class="c">5</td><td class="c">II</td><td>Steady-state error analysis</td><td class="c">CO2</td><td>Nise</td></tr>
+        <tr><td class="c">L14</td><td class="c">5</td><td class="c">II</td><td>Proportional, derivative, integral control action</td><td class="c">CO2</td><td>Ogata</td></tr>
+        <tr><td class="c">L15</td><td class="c">5</td><td class="c">II</td><td>PID &amp; electronic controllers</td><td class="c">CO2</td><td>Nagrath</td></tr>
+        <tr><td class="c">L16</td><td class="c">6</td><td class="c">II</td><td>Tutorial / numerical problems (Unit II) + recap</td><td class="c">CO2</td><td>—</td></tr>
+        <tr><td class="c">L17</td><td class="c">6</td><td class="c">III</td><td>Concept of stability; absolute, asymptotic, conditional</td><td class="c">CO3</td><td>Kuo</td></tr>
+        <tr><td class="c">L18</td><td class="c">6</td><td class="c">III</td><td>Routh–Hurwitz criterion &amp; special cases</td><td class="c">CO3</td><td>Nagrath</td></tr>
+        <tr><td class="c">L19</td><td class="c">7</td><td class="c">III</td><td>Root Locus — basic theory &amp; properties</td><td class="c">CO3</td><td>Ogata</td></tr>
+        <tr><td class="c">L20</td><td class="c">7</td><td class="c">III</td><td>Procedure for construction of root loci</td><td class="c">CO3</td><td>Nise</td></tr>
+        <tr><td class="c">L21</td><td class="c">7</td><td class="c">III</td><td>Frequency response &amp; frequency-domain specifications</td><td class="c">CO3</td><td>Kuo</td></tr>
+        <tr><td class="c">L22</td><td class="c">8</td><td class="c">III</td><td>Correlation between time &amp; frequency response; Polar plot</td><td class="c">CO3</td><td>Nagrath</td></tr>
+        <tr><td class="c">L23</td><td class="c">8</td><td class="c">III</td><td>Bode plot — magnitude &amp; phase; gain/phase margin</td><td class="c">CO3</td><td>Ogata</td></tr>
+        <tr><td class="c">L24</td><td class="c">8</td><td class="c">III</td><td>Nyquist stability criterion; M &amp; N circles</td><td class="c">CO3</td><td>Nise</td></tr>
+        <tr><td class="c">L25</td><td class="c">9</td><td class="c">IV</td><td>Need for compensation; compensation techniques overview</td><td class="c">CO4</td><td>Ogata</td></tr>
+        <tr><td class="c">L26</td><td class="c">9</td><td class="c">IV</td><td>Lag compensator — characteristics &amp; design</td><td class="c">CO4</td><td>Nagrath</td></tr>
+        <tr><td class="c">L27</td><td class="c">9</td><td class="c">IV</td><td>Lead compensator — characteristics &amp; design</td><td class="c">CO4</td><td>Ogata</td></tr>
+        <tr><td class="c">L28</td><td class="c">10</td><td class="c">IV</td><td>Lag-lead compensator</td><td class="c">CO4</td><td>Nise</td></tr>
+        <tr><td class="c">L29</td><td class="c">10</td><td class="c">IV</td><td>Design of closed-loop system using Root Locus</td><td class="c">CO4</td><td>Ogata</td></tr>
+        <tr><td class="c">L30</td><td class="c">10</td><td class="c">IV</td><td>Design of closed-loop system using Bode plot</td><td class="c">CO4</td><td>Nagrath</td></tr>
+        <tr><td class="c">L31</td><td class="c">11</td><td class="c">IV</td><td>Design problems &amp; tutorial (Unit IV)</td><td class="c">CO4</td><td>—</td></tr>
+        <tr><td class="c">L32</td><td class="c">11</td><td class="c">IV</td><td>Recap of compensation; comparison of methods</td><td class="c">CO4</td><td>Nise</td></tr>
+        <tr><td class="c">L33</td><td class="c">11</td><td class="c">V</td><td>Introduction &amp; state-space representation</td><td class="c">CO5</td><td>Ogata</td></tr>
+        <tr><td class="c">L34</td><td class="c">12</td><td class="c">V</td><td>State models of linear systems; TF ↔ state-space</td><td class="c">CO5</td><td>Nagrath</td></tr>
+        <tr><td class="c">L35</td><td class="c">12</td><td class="c">V</td><td>State equations &amp; state transition matrix</td><td class="c">CO5</td><td>Ogata</td></tr>
+        <tr><td class="c">L36</td><td class="c">12</td><td class="c">V</td><td>Controllability &amp; observability</td><td class="c">CO5</td><td>Kuo</td></tr>
+        <tr><td class="c">L37</td><td class="c">13</td><td class="c">V</td><td>Introduction to digital / discrete-time control systems</td><td class="c">CO5</td><td>Ogata</td></tr>
+        <tr><td class="c">L38</td><td class="c">13</td><td class="c">V</td><td>Linear discrete systems &amp; difference equations</td><td class="c">CO5</td><td>Nagrath</td></tr>
+        <tr><td class="c">L39</td><td class="c">13</td><td class="c">V</td><td>Role of z-transform in discrete-time systems</td><td class="c">CO5</td><td>Kuo</td></tr>
+        <tr><td class="c">L40</td><td class="c">14</td><td class="c">V</td><td>Consolidation &amp; tutorial (Unit V)</td><td class="c">CO5</td><td>—</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="block">Laboratory Plan (Practical — 10 experiments × 2 hrs)</h3>
+    <table>
+      <thead><tr><th style="width:52px">Exp.</th><th style="width:46px">Wk</th><th>Experiment</th><th style="width:60px">CO</th></tr></thead>
+      <tbody>
+        <tr><td class="c">P1</td><td class="c">2</td><td>Performance characteristics of a DC-motor speed control system — open &amp; closed loop</td><td class="c">CO6</td></tr>
+        <tr><td class="c">P2</td><td class="c">3</td><td>P, PI and PID temperature control of an oven — comparison of performance</td><td class="c">CO6</td></tr>
+        <tr><td class="c">P3</td><td class="c">4</td><td>Transient response of a series RLC circuit — theory vs practical</td><td class="c">CO6</td></tr>
+        <tr><td class="c">P4</td><td class="c">5</td><td>Study of a phase-lag network and plotting its response</td><td class="c">CO6</td></tr>
+        <tr><td class="c">P5</td><td class="c">6</td><td>Simulation of DC motor (armature control) &amp; angular-velocity characteristics — MATLAB</td><td class="c">CO6</td></tr>
+        <tr><td class="c">P6</td><td class="c">7</td><td>Impulse, step &amp; ramp response of a transfer function; peak overshoot &amp; peak time — MATLAB</td><td class="c">CO7</td></tr>
+        <tr><td class="c">P7</td><td class="c">8</td><td>Stability from Bode / Root-Locus / Nyquist plots; gain &amp; phase margin — MATLAB</td><td class="c">CO7</td></tr>
+        <tr><td class="c">P8</td><td class="c">9</td><td>PLC ladder logic — conveyor packaging (timed cycle of 10 boxes)</td><td class="c">CO7</td></tr>
+        <tr><td class="c">P9</td><td class="c">10</td><td>PLC ladder logic — two-tank pump fill sequence with valves &amp; indicator lamp</td><td class="c">CO7</td></tr>
+        <tr><td class="c">P10</td><td class="c">11</td><td>PLC ladder logic — liquid transfer with temperature / level conditions</td><td class="c">CO7</td></tr>
+      </tbody>
+    </table>
+    <div class="note"><b>Book abbreviations:</b> Kuo = <i>Automatic Control Systems</i>; Ogata = <i>Modern Control
+      Engineering</i>; Nagrath = Nagrath &amp; Gopal, <i>Control System Engineering</i>; Nise =
+      <i>Control Systems Engineering</i>. Lecture dates follow the week-commencing dates in the
+      Semester Work Plan and are to be finalised against the official academic calendar.</div>
+  </section>
+
+  <footer class="docfoot">
+    <b>Integral University, Lucknow</b> · Department of Electronics &amp; Communication Engineering ·
+    EC304 Automatic Control System · Course Plan (Part 1) · Session 2026–27
+  </footer>
+</div>
+</body>
+</html>
